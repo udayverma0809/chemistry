@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PVC: Polyvinyl Chloride</title>
+<meta name="claude:search" content="Sideways-sliding chemistry presentation website about PVC (polyvinyl chloride) with a rotating 3D molecule background, a quiz and an AI question helper.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;height:100dvh;overflow:hidden;color:#1f2937;font:clamp(15px,1.2vw,20px)/1.55 "Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 12% 18%,#bfd3f2,transparent 40%),radial-gradient(circle at 88% 82%,#cbd5e1,transparent 45%),#e9eef5}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
+main{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+section{flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;display:flex;padding:72px 4vw 80px}
+.box,nav,#chat,.ctl{background:#ffffff80;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid #ffffffd9;box-shadow:0 8px 32px #1e3a5f1f}
+.box{margin:auto;width:100%;max-width:1200px;min-height:min(100%,660px);display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,4vw,60px);border-radius:20px}
+h1,h2{color:#14284b;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+h1{font-size:clamp(40px,6vw,88px)}
+h2{font-size:clamp(26px,3vw,46px);padding-bottom:14px;border-bottom:1px solid #14284b26}
+.who{color:#2563a8;font-weight:600;margin-bottom:8px}
+.lead{color:#475569;margin:16px 0 24px;font-size:1.1em}
+ul{list-style:none;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+li,.quiz>div{background:#ffffff8c;border:1px solid #fff;border-radius:12px;padding:16px 20px}
+li b{display:block;color:#2563a8;font-weight:600}
+.team{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.quiz{display:grid;gap:14px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.score{font-weight:600;margin-top:14px}
+button,input{font:inherit;color:#1f2937;background:#ffffffb3;border:1px solid #cbd5e1;border-radius:8px;padding:9px 14px;cursor:pointer}
+.quiz button{display:block;width:100%;margin-top:8px;text-align:left}
+.quiz button.ok{background:#d1fadf;border-color:#3f9b6a}.quiz button.no{background:#fde2e2;border-color:#c96a6a}
+nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:2px;max-width:calc(100% - 20px);overflow-x:auto;padding:5px;border-radius:12px;z-index:2}
+nav a{color:#14284b;text-decoration:none;font-size:14px;white-space:nowrap;padding:6px 14px;border-radius:8px}
+nav a.on{background:#14284b;color:#fff}
+.ctl{position:fixed;bottom:16px;z-index:2;font-size:14px}
+#chat{position:fixed;right:12px;bottom:66px;width:min(400px,calc(100vw - 24px));height:min(480px,70vh);display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;z-index:3;font-size:15px;background:#ffffffd9}
+#chat[hidden]{display:none}
+#log{flex:1;overflow-y:auto;white-space:pre-wrap}#log p{margin:6px 0;padding:8px 12px;border-radius:10px;background:#eef2f7}#log p.me{background:#dbe8fb}
+#row{display:flex;gap:6px}#msg{flex:1;min-width:0;cursor:text}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:#2563a8;transition:width .3s}
+#num{position:fixed;bottom:24px;left:190px;font-size:14px;color:#475569}
+body{color:#0b2447;background:radial-gradient(circle at 15% 25%,#3b82f6,transparent 38%),radial-gradient(circle at 82% 20%,#67e8f9,transparent 36%),radial-gradient(circle at 70% 85%,#2563eb,transparent 42%),radial-gradient(circle at 20% 90%,#a5b4fc,transparent 40%),#cfe4ff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif}
+canvas{opacity:.75}
+.box,nav,#chat,.ctl{background:linear-gradient(135deg,#ffffff8c,#ffffff40 55%,#ffffff66);backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);border:1px solid #ffffffb3;box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px #ffffff80,0 20px 50px #0b3a7a33}
+.box{border-radius:36px}
+#chat{background:#ffffffc7;border-radius:28px}
+li,.quiz>div,button,input,#log p{background:#ffffff59;border:1px solid #ffffffb3;border-radius:20px;box-shadow:inset 0 1px 1px #fff,0 6px 18px #0b3a7a1a}
+nav,nav a,.ctl{border-radius:30px}
+h1,h2{color:#0a2a5e}
+.who,li b{color:#0756c9}
+.lead,#num{color:#1e3f6e}
+nav a.on{background:#0a66e8;color:#fff}
+#log p.me{background:#0a66e833}
+#bar{background:#0a66e8}
+.quiz button.ok{background:#c9f2d9cc}.quiz button.no{background:#fbd5d5cc}
+.box{height:max-content;flex-shrink:0}
+.box,nav,.ctl{background:linear-gradient(135deg,#ffffff30,#ffffff0a 55%,#ffffff1c);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%)}
+li,.quiz>div,button,input{background:#ffffff1f}
+#chat{background:#ffffffbf}
+body,button,input{font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:"Outfit","Plus Jakarta Sans",sans-serif;font-weight:700;letter-spacing:-.02em}
+body{color:#08203f;font-weight:500}
+li b,.who{font-weight:700}
+.lead{color:#12315c}
+.chem{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
+.chem figure{max-width:100%;overflow-x:auto;background:#ffffff33;border:1px solid #ffffffb3;border-radius:16px;padding:10px 16px;text-align:center}
+.chem pre{display:inline-block;text-align:left;font:700 15px/1.2 Consolas,Menlo,monospace}
+.chem figcaption{font-size:13px;margin-top:6px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap">
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<nav><a href="#" data-p="Home">Home</a><a href="#" data-p="Uday">Uday</a><a href="#" data-p="Tejasvi">Tejasvi</a><a href="#" data-p="Yash">Yash</a><a href="#" data-p="Vaidehi">Vaidehi</a><a href="#" data-p="Vandit">Vandit</a></nav>
+
+<main id="deck">
+<section class="title" data-p="Home"><div class="box"><p class="who">Chemistry group presentation</p><h1>Polyvinyl Chloride</h1><p class="lead">PVC: structure, preparation, properties, uses and environmental impact</p><ul class="team"><li><b>Yash</b>Opening</li><li><b>Uday</b>Introduction</li><li><b>Tejasvi</b>Preparation</li><li><b>Yash</b>Properties and types</li><li><b>Vaidehi</b>Uses</li><li><b>Vandit</b>Environment</li></ul></div></section>
+<section class="" data-p="Uday"><div class="box"><p class="who">Uday · Introduction</p><h2>PVC at a glance</h2><p class="lead">PVC stands for polyvinyl chloride, also called poly(chloroethene). You find it at home, at school, in hospitals and on building sites.</p><ul><li><b>What it is made from</b>Chlorine comes from common salt, and ethylene comes from oil or natural gas. So more than half of PVC by mass does not come from oil.</li><li><b>Why it matters</b>It replaces metal, wood, glass and rubber in many products because it is light, cheap and does not rust.</li><li><b>Two main forms</b>Rigid PVC is hard, like a water pipe. Flexible PVC is soft, like the covering on a charging cable.</li><li><b>What we will cover</b>Preparation, properties and types, uses, and the effect of PVC on the environment.</li></ul></div></section>
+<section class="" data-p="Uday"><div class="box"><p class="who">Uday · Introduction</p><h2>What is PVC?</h2><p class="lead">A synthetic thermoplastic polymer built from repeating vinyl chloride units.</p><ul><li><b>Polymer</b>A very large molecule made of many small repeating units. In PVC, thousands of carbon atoms join in a long chain, with a chlorine atom on every second carbon.</li><li><b>Thermoplastic</b>Softens on heating and hardens on cooling, so it can be reshaped. This makes it easy to mould into pipes, sheets and films, and to recycle.</li><li><b>Appearance</b>The pure resin is a white, brittle solid or powder. Additives are mixed in before use to make it stronger, softer or coloured.</li><li><b>Rank</b>The third most produced plastic after polyethylene and polypropylene. Tens of millions of tonnes are made worldwide every year.</li></ul></div></section>
+<section class="" data-p="Uday"><div class="box"><p class="who">Uday · Introduction</p><h2>A short history</h2><p class="lead">From a laboratory curiosity to an everyday material.</p><ul><li><b>1835</b>Henri Regnault first made vinyl chloride. He was a French chemist studying chlorine compounds.</li><li><b>1872</b>Eugen Baumann observed a white solid form from it in sunlight. This was an early sample of PVC, but no use was found for it then.</li><li><b>1913</b>Friedrich Klatte patented a way to polymerise it using sunlight. Early PVC was stiff, brittle and hard to process.</li><li><b>1926</b>Waldo Semon made flexible, plasticised PVC. Working at the B.F. Goodrich company in the USA, he opened the way to large-scale use.</li></ul></div></section>
+<section class="" data-p="Uday"><div class="box"><p class="who">Uday · Introduction</p><h2>Understanding the polymer</h2><p class="lead">A polymer is like a long chain, and each link comes from a small molecule.</p><ul><li><b>Monomer</b>The single small molecule: vinyl chloride.</li><li><b>Repeating unit</b>–CH₂–CHCl–, repeated hundreds to thousands of times.</li><li><b>Unit mass</b>One repeating unit has a molar mass of about 62.5 g/mol.</li><li><b>Chain length</b>Longer chains generally give a stronger material.</li></ul></div></section>
+<section class="" data-p="Uday"><div class="box"><p class="who">Uday · Quick quiz</p><h2>Introduction: check your understanding</h2><div class="quiz" data-q='[["PVC is which type of polymer?", "Thermoplastic", "Thermosetting", "Natural"], ["Who made plasticised PVC in 1926?", "Waldo Semon", "Regnault", "Baumann"], ["PVC ranks where in plastic production?", "Third", "First", "Tenth"]]'></div></div></section>
+<section class="" data-p="Tejasvi"><div class="box"><p class="who">Tejasvi · Preparation</p><h2>Making the monomer</h2><p class="lead">Vinyl chloride is made mainly from ethylene and chlorine.</p><ul><li><b>Chlorination</b>Ethylene reacts with chlorine to give 1,2-dichloroethane.</li><li><b>Cracking</b>Heating it to about 500 °C gives vinyl chloride and HCl.</li><li><b>Formula</b>Vinyl chloride is CH₂=CHCl, a colourless gas.</li><li><b>Safety</b>It is carcinogenic, so it is handled in closed systems.</li></ul></div></section>
+<section class="" data-p="Tejasvi"><div class="box"><p class="who">Tejasvi · Preparation</p><h2>Polymerisation</h2><p class="lead">n CH₂=CHCl → –(CH₂–CHCl)ₙ–</p><ul><li><b>Initiation</b>A peroxide forms free radicals that open a double bond.</li><li><b>Propagation</b>Monomers join the growing chain one after another.</li><li><b>Termination</b>Two radical chains react and growth stops.</li><li><b>Methods</b>Suspension is most common; emulsion and bulk are also used.</li></ul></div></section>
+<section class="" data-p="Tejasvi"><div class="box"><p class="who">Tejasvi · Preparation</p><h2>Suspension polymerisation, step by step</h2><p class="lead">Tiny droplets of monomer are stirred in water, which carries away the heat.</p><ul><li><b>1. Mix</b>Vinyl chloride, water, initiator and a suspending agent enter a pressure reactor.</li><li><b>2. Heat</b>At about 40–70 °C the initiator starts the chain reaction.</li><li><b>3. Recover</b>Unreacted vinyl chloride is removed and reused.</li><li><b>4. Dry</b>The slurry is separated and dried into white PVC powder.</li></ul></div></section>
+<section class="" data-p="Tejasvi"><div class="box"><p class="who">Tejasvi · Quick quiz</p><h2>Preparation: check your understanding</h2><div class="quiz" data-q='[["PVC forms by which reaction?", "Addition polymerisation", "Condensation", "Neutralisation"], ["Cracking dichloroethane also gives?", "HCl", "Oxygen", "Ammonia"], ["The most common method is?", "Suspension", "Solution", "Gas welding"]]'></div></div></section>
+<section class="" data-p="Yash"><div class="box"><p class="who">Yash · Properties and types</p><h2>Properties</h2><p class="lead">The chlorine atom on every second carbon shapes how PVC behaves.</p><ul><li><b>Physical</b>Rigid PVC has a density of about 1.4 g/cm³.</li><li><b>Chemical</b>Resists water, many acids, alkalis and salts.</li><li><b>Electrical</b>A good insulator.</li><li><b>Fire</b>About 57% chlorine by mass, so it resists burning.</li></ul></div></section>
+<section class="" data-p="Yash"><div class="box"><p class="who">Yash · Properties and types</p><h2>Types of PVC</h2><p class="lead">Additives change one resin into very different materials.</p><ul><li><b>Rigid (uPVC)</b>No plasticiser. Hard and durable.</li><li><b>Flexible</b>Plasticisers let chains slide, so it bends.</li><li><b>CPVC</b>Extra chlorine lets it handle hotter water.</li><li><b>Additives</b>Stabilisers prevent heat damage; fillers and pigments adjust it.</li></ul></div></section>
+<section class="" data-p="Yash"><div class="box"><p class="who">Yash · Properties and types</p><h2>Why PVC behaves this way</h2><p class="lead">Its properties come from the structure of its chains.</p><ul><li><b>Polar bond</b>C–Cl is polar, so neighbouring chains attract each other and PVC is stiff.</li><li><b>Mostly amorphous</b>The chains are largely irregular, with only small ordered regions.</li><li><b>Softening</b>Rigid PVC softens at about 80 °C.</li><li><b>Heat damage</b>On strong heating it loses HCl, so stabilisers are added.</li></ul></div></section>
+<section class="" data-p="Yash"><div class="box"><p class="who">Yash · Quick quiz</p><h2>Properties and types: check your understanding</h2><div class="quiz" data-q='[["What makes PVC flexible?", "Plasticisers", "Pigments", "Fillers"], ["Chlorine in PVC by mass is about?", "57%", "10%", "90%"], ["Which type suits hotter water?", "CPVC", "Flexible PVC", "PVC paste"]]'></div></div></section>
+<section class="" data-p="Vaidehi"><div class="box"><p class="who">Vaidehi · Uses</p><h2>Construction and electrical</h2><p class="lead">Building work is the largest use of PVC.</p><ul><li><b>Pipes</b>Water supply and drainage lines that do not rust.</li><li><b>Windows and doors</b>uPVC frames need little maintenance.</li><li><b>Flooring</b>Vinyl sheets and tiles that are easy to clean.</li><li><b>Cables</b>Flexible insulation around copper wires.</li></ul></div></section>
+<section class="" data-p="Vaidehi"><div class="box"><p class="who">Vaidehi · Uses</p><h2>Healthcare and daily life</h2><p class="lead">Cheap, clean and easy to shape.</p><ul><li><b>Medical</b>Blood bags, IV tubing and gloves.</li><li><b>Clothing</b>Raincoats, boots and artificial leather.</li><li><b>Vehicles</b>Seat covers, trims and underbody coating.</li><li><b>Everyday items</b>Bank cards, packaging films and signboards.</li></ul></div></section>
+<section class="" data-p="Vaidehi"><div class="box"><p class="who">Vaidehi · Uses</p><h2>Why industries choose PVC</h2><p class="lead">It can be shaped in many ways and lasts a long time.</p><ul><li><b>Extrusion</b>Pushed through a die to make pipes, frames and cable covering.</li><li><b>Moulding</b>Injected into moulds to make pipe fittings.</li><li><b>Calendering</b>Rolled into sheets and films.</li><li><b>Advantages</b>Low cost, long life and little maintenance.</li></ul></div></section>
+<section class="" data-p="Vaidehi"><div class="box"><p class="who">Vaidehi · Quick quiz</p><h2>Uses: check your understanding</h2><div class="quiz" data-q='[["The largest user of PVC is?", "Construction", "Food", "Paper"], ["Which PVC suits window frames?", "uPVC", "Flexible", "Foam paste"], ["A medical use of PVC is?", "Blood bags", "Bone cement", "Thermometer liquid"]]'></div></div></section>
+<section class="" data-p="Vandit"><div class="box"><p class="who">Vandit · Environment</p><h2>Environmental concerns</h2><p class="lead">The same durability that makes PVC useful makes waste a problem.</p><ul><li><b>Persistence</b>It does not biodegrade easily.</li><li><b>Burning</b>Releases HCl and can form toxic dioxins.</li><li><b>Additives</b>Some phthalates and lead stabilisers harm health.</li><li><b>Landfill</b>Long-lasting waste takes up space.</li></ul></div></section>
+<section class="" data-p="Vandit"><div class="box"><p class="who">Vandit · Environment</p><h2>Solutions and conclusion</h2><p class="lead">Useful when made, used and discarded responsibly.</p><ul><li><b>Recycle</b>Resin code 3; mechanical recycling makes new products.</li><li><b>Safer additives</b>Calcium-zinc stabilisers replace lead.</li><li><b>Controlled disposal</b>Avoid open burning.</li><li><b>Conclusion</b>Choose it for long-life uses and limit single-use items.</li></ul></div></section>
+<section class="" data-p="Vandit"><div class="box"><p class="who">Vandit · Environment</p><h2>Life cycle and what we can do</h2><p class="lead">Every stage from factory to waste matters.</p><ul><li><b>Mechanical recycling</b>Waste is sorted, ground and remoulded.</li><li><b>Feedstock recycling</b>Waste is broken down into useful chemicals.</li><li><b>At home</b>Reuse items and never burn plastic.</li><li><b>In industry</b>Collect old pipes and frames for recycling.</li></ul></div></section>
+<section class="" data-p="Vandit"><div class="box"><p class="who">Vandit · Quick quiz</p><h2>Environment: check your understanding</h2><div class="quiz" data-q='[["PVC resin code is?", "3", "1", "6"], ["Burning PVC can form?", "Dioxins", "Ozone only", "Pure water"], ["A safer stabiliser is?", "Calcium-zinc", "Lead", "Cadmium"]]'></div></div></section>
+<section class="title" data-p="End"><div class="box"><h2>Final quiz scores</h2><ul id="board"></ul><p class="score" id="total"></p></div></section>
+<section class="title" data-p="End"><div class="box"><h1>Thank you</h1><p class="lead">Any questions? Ask us, or use Ask AI.</p></div></section>
+</main>
+<div id="bar"></div><span id="num"></span>
+<button class="ctl" id="prev" style="left:14px">Back</button>
+<button class="ctl" id="fwd" style="left:100px">Next</button>
+<button class="ctl" id="ask" style="right:14px">Ask AI 💬</button>
+<div id="chat" hidden><b>Ask AI 💬<span style="float:right;font-size:8px;font-weight:500;opacity:.35">Developed By Uday Verma</span></b><div id="log" aria-live="polite"><p>Heyy!!!<br>How can I help you today?</p></div><div id="chips" style="display:flex;flex-wrap:wrap;gap:6px"><button>What is PVC?</button><button>How is PVC made?</button><button>Why is PVC flexible?</button><button>What are the uses of PVC?</button><button>Can PVC be recycled?</button></div><div id="row"><input id="msg" placeholder="Why is PVC flexible?" aria-label="Your question"><button id="send">Send</button></div></div>
+
+<script>
+// Quizzes: first option is correct, then shuffled
+const $=id=>document.getElementById(id);
+const R=[["It softens when heated and hardens when cooled, so it can be reshaped.","Waldo Semon plasticised PVC in 1926. Regnault and Baumann worked on it much earlier.","Only polyethylene and polypropylene are produced in larger amounts."],
+["The double bonds open and monomers join with no by-product.","Cracking removes H and Cl from dichloroethane, giving HCl.","Suspension in water removes heat well and is easy to control."],
+["Plasticisers sit between chains and let them slide past each other.","One unit C₂H₃Cl weighs 62.5, of which chlorine is 35.5, about 57%.","The extra chlorine in CPVC raises its softening temperature."],
+["Pipes, frames and flooring make construction the biggest user.","uPVC has no plasticiser, so it stays rigid and holds its shape.","Flexible PVC is soft, clear and can be sterilised for blood bags."],
+["Code 3 inside the recycling triangle identifies PVC.","Burning chlorine-containing plastic can form toxic dioxins.","Calcium-zinc replaces toxic metals such as lead and cadmium."]];
+const scores={};
+function board(){
+  $("board").innerHTML="";let got=0,tried=0;
+  document.querySelectorAll(".quiz").forEach(el=>{
+    const n=el.closest("section").dataset.p,s=scores[n]||[0,0],li=document.createElement("li");
+    li.textContent=n+"'s quiz: "+(s[1]?s[0]+" / 3"+(s[1]<3?" (in progress)":""):"not attempted");
+    $("board").appendChild(li);got+=s[0];tried+=s[1];
+  });
+  $("total").textContent="Total score: "+got+" / 15 ("+tried+" of 15 answered)";
+}
+document.querySelectorAll(".quiz").forEach((el,k)=>{
+  const Q=JSON.parse(el.dataset.q),out=document.createElement("p"),name=el.closest("section").dataset.p;
+  out.className="score";const s=scores[name]=[0,0];
+  Q.forEach(([q,right,...wrong],n)=>{
+    const d=document.createElement("div"),why=document.createElement("p");d.innerHTML="<b></b>";d.firstChild.textContent=(n+1)+". "+q;
+    [right,...wrong].sort(()=>Math.random()-.5).forEach(o=>{
+      const x=document.createElement("button");x.textContent=o;
+      x.onclick=()=>{
+        d.querySelectorAll("button").forEach(y=>{y.disabled=true;if(y.textContent===right)y.className="ok"});
+        const ok=o===right;if(ok)s[0]++;else x.className="no";s[1]++;
+        why.textContent=(ok?"✅ Correct. ":"❌ Wrong. Right answer: "+right+". ")+"Reason: "+R[k][n];
+        if(s[1]===Q.length)out.textContent="Final score for this quiz: "+s[0]+" / "+Q.length;
+        board();
+      };d.appendChild(x);
+    });d.appendChild(why);el.appendChild(d);
+  });el.after(out);
+});
+board();
+
+// Structural formulas for every chemical named on a slide
+const unit=(a,b,x,y)=>`   ${a.padEnd(3)}${b}\n   |  |\n-[-C--C-]n-\n   |  |\n   ${x.padEnd(3)}${y}`;
+const ene=x=>`H     H\n \\   /\n  C=C\n /   \\\nH     ${x}`;
+const FORMULAS=[[/PVC|polyvinyl chloride/i,"Polyvinyl chloride (PVC)",unit("H","H","H","Cl")],
+[/vinyl chloride(?!\))|chloroethene/i,"Vinyl chloride (chloroethene)",ene("Cl")],
+[/ethylene/i,"Ethylene (ethene)",ene("H")],
+[/dichloroethane/i,"1,2-Dichloroethane","   H  H\n   |  |\nCl-C--C-Cl\n   |  |\n   H  H"],
+[/\bHCl\b|hydrogen chloride/i,"Hydrogen chloride","H-Cl"],
+[/chlorine (to|comes)|and chlorine\./i,"Chlorine","Cl-Cl"],
+[/polyethylene/i,"Polyethylene",unit("H","H","H","H")],
+[/polypropylene/i,"Polypropylene",unit("H","H","H","CH3")],
+[/CPVC/,"CPVC (typical unit)",unit("H","H","Cl","Cl")],
+[/peroxide/i,"Benzoyl peroxide (initiator)","C6H5-C-O-O-C-C6H5\n     ||    ||\n     O     O"],
+[/phthalate/i,"DEHP (a phthalate)","C6H4(COOCH2CH(C2H5)C4H9)2"],
+[/dioxin/i,"TCDD (a dioxin)","C12H4Cl4O2\n(two chlorinated benzene rings\njoined by two O atoms)"],
+[/calcium-zinc/i,"Calcium and zinc stearates","(C17H35COO)2Ca\n(C17H35COO)2Zn"]
+];
+document.querySelectorAll("main section:not([data-p=End])").forEach(sec=>{
+  if(sec.querySelector(".quiz"))return;
+  const box=sec.firstElementChild,text=box.textContent,row=document.createElement("div");row.className="chem";
+  FORMULAS.forEach(([re,name,art])=>{
+    if(!re.test(text))return;
+    const f=document.createElement("figure"),p=document.createElement("pre"),c=document.createElement("figcaption");
+    p.textContent=art;c.textContent=name;f.append(p,c);row.appendChild(f);
+  });
+  if(row.children.length)box.appendChild(row);
+});
+
+// Sideways slides
+const deck=$("deck"),S=[...deck.children],L=[...document.querySelectorAll("nav a")];
+let cur=0,lock=0;
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));deck.scrollTo({left:cur*deck.clientWidth,behavior:"smooth"});mark()}
+function mark(){L.forEach(a=>a.className=a.dataset.p===S[cur].dataset.p?"on":"");$("bar").style.width=(cur+1)/S.length*100+"%";$("num").textContent=(cur+1)+" / "+S.length}
+L.forEach(a=>a.onclick=e=>{e.preventDefault();go(S.findIndex(s=>s.dataset.p===a.dataset.p))});
+$("prev").onclick=()=>go(cur-1);$("fwd").onclick=()=>go(cur+1);
+deck.addEventListener("scroll",()=>{clearTimeout(lock);lock=setTimeout(()=>{cur=Math.round(deck.scrollLeft/deck.clientWidth);mark()},100)});
+deck.addEventListener("wheel",e=>{
+  const s=S[cur];
+  if(s.scrollHeight>s.clientHeight+2||Math.abs(e.deltaY)<20)return;
+  e.preventDefault();
+  if(!deck.busy){deck.busy=1;go(cur+Math.sign(e.deltaY));setTimeout(()=>deck.busy=0,700)}
+},{passive:false});
+addEventListener("keydown",e=>{
+  if(e.target.id==="msg")return;
+  const d=["ArrowRight","PageDown"].includes(e.key)?1:["ArrowLeft","PageUp"].includes(e.key)?-1:0;
+  if(d){e.preventDefault();go(cur+d)}
+});
+addEventListener("resize",()=>deck.scrollLeft=cur*deck.clientWidth);
+mark();
+
+// AI helper: real Claude when published, built-in answers otherwise
+let ai=null;
+if(window.claude&&window.claude.use)window.claude.use("sample").then(s=>ai=s);
+const FAQ=[[/flexib|plasticis|soft/,"Plasticisers sit between the chains and let them slide, so PVC becomes soft."],
+[/monomer|made|prepar|polymeri/,"PVC is made by addition polymerisation of vinyl chloride, CH2=CHCl."],
+[/burn|environment|harm|toxic|dioxin/,"Burning PVC releases hydrogen chloride and can form toxic dioxins."],
+[/recycl/,"PVC has resin code 3 and can be recycled."],
+[/use|application/,"PVC is used in pipes, cables, window frames, flooring, blood bags and raincoats."],
+[/what|pvc/,"PVC (polyvinyl chloride) is a synthetic thermoplastic polymer of vinyl chloride."]];
+const hist=[];
+function say(t,me){const p=document.createElement("p");p.textContent=t;if(me)p.className="me";$("log").appendChild(p);$("log").scrollTop=1e6;return p}
+async function ask(){
+  const q=$("msg").value.trim();if(!q||$("send").disabled)return;
+  $("msg").value="";say(q,1);const p=say("Thinking...");$("send").disabled=true;
+  const offline=()=>(FAQ.find(f=>f[0].test(q.toLowerCase()))||[0,"I can only answer basic PVC questions offline."])[1];
+  if(!ai)p.textContent="Basic answer: "+offline();
+  else{
+    hist.push({role:"user",content:q});
+    try{
+      const rule={role:"user",content:"You are a helper in a school chemistry presentation on PVC. Answer the questions that follow in under 80 words, simple plain text. Politely decline unrelated topics."};
+      const r=await ai([rule,...hist.slice(-7)],{cache:false,onText:o=>p.textContent=o.text});
+      p.textContent=r.text;hist.push({role:"assistant",content:r.text});
+    }catch(e){hist.pop();p.textContent="AI unavailable. Basic answer: "+offline()}
+  }
+  $("send").disabled=false;
+}
+$("send").onclick=ask;
+document.querySelectorAll("#chips button").forEach(b=>{b.style.cssText="font-size:12px;padding:5px 10px";b.onclick=()=>{if($("send").disabled)return;$("msg").value=b.textContent;ask()}});$("msg").onkeydown=e=>{if(e.key==="Enter")ask()};
+$("ask").onclick=()=>{$("chat").hidden=!$("chat").hidden;if(!$("chat").hidden)$("msg").focus()};
+
+// 3D background: rotating PVC chains (grey C, white H, green Cl)
+const c=$("c"),g=c.getContext("2d"),atoms=[],bonds=[];
+function atom(x,y,z,r,col){atoms.push({x,y,z,r,col});return atoms.length-1}
+[[-230,-150],[60,170],[260,-60]].forEach(([oy,oz],k)=>{
+  let prev;
+  for(let n=0;n<20;n++){
+    const x=(n-9.5)*55+k*25,y=oy+(n%2?22:-22),s=n%2?1:-1;
+    const C=atom(x,y,oz,15,"#94a3b8");
+    if(prev!==undefined)bonds.push([prev,C]);prev=C;
+    const cl=n%2;
+    bonds.push([C,atom(x,y+s*(cl?55:35),oz+35,cl?22:9,cl?"#5b8bc4":"#ffffff")]);
+    bonds.push([C,atom(x,y+s*20,oz-40,9,"#ffffff")]);
+  }
+});
+let W,H;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}
+addEventListener("resize",size);size();
+const dust=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()*2+.5]);
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function draw(t){
+  const a=still?.6:t*.00018+deck.scrollLeft*.0006,b=.35,k=Math.max(.65,Math.min(1.3,W/900));
+  const P=atoms.map(p=>{
+    const x=p.x*Math.cos(a)-p.z*Math.sin(a),z=p.x*Math.sin(a)+p.z*Math.cos(a);
+    const y=p.y*Math.cos(b)-z*Math.sin(b),d=p.y*Math.sin(b)+z*Math.cos(b);
+    const f=800/(900+d)*k;
+    return{X:W/2+x*f,Y:H/2+y*f,d,r:p.r*f,col:p.col};
+  });
+  g.clearRect(0,0,W,H);
+  g.fillStyle="#00000000";dust.forEach(([x,y,r])=>{g.beginPath();g.arc(x*W,((y*H-t*.008*r)%H+H)%H,r,0,7);g.fill()});
+  g.strokeStyle="#1d4ed866";g.lineWidth=3;g.beginPath();
+  bonds.forEach(([i,j])=>{g.moveTo(P[i].X,P[i].Y);g.lineTo(P[j].X,P[j].Y)});g.stroke();
+  P.sort((m,n)=>n.d-m.d).forEach(p=>{
+    const s=g.createRadialGradient(p.X-p.r*.35,p.Y-p.r*.35,p.r*.1,p.X,p.Y,p.r);
+    s.addColorStop(0,"#fff");s.addColorStop(.3,p.col);s.addColorStop(1,"#64748b");
+    g.fillStyle=s;g.beginPath();g.arc(p.X,p.Y,p.r,0,7);g.fill();
+  });
+  if(!still)requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
